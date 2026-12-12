@@ -1,0 +1,4 @@
+amaranth==0.5.10
+amaranth-yosys==0.71.0.0.post135
+yowasp-yosys==0.71.0.0.post1285
+yowasp-nextpnr-ecp5==0.11.1.0.post826

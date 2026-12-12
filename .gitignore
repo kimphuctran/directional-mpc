@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+/native/blocks
+/native/core
+/results/
+/article/
+/rtl/*.log
+/rtl/box_gate.v
+/rtl/box.json
+/rtl/box.config
