@@ -1,0 +1,43 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "executable": "/workspace/scratch/4acdba037b1b/.verify-venv/bin/python",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "logical_cpus": 9,
+  "assertions_enabled": true,
+  "binary64_mantissa_bits": 53,
+  "gradual_underflow_probe": true,
+  "execution_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONUNBUFFERED": "1",
+    "MPLBACKEND": "Agg",
+    "TZ": "UTC"
+  },
+  "ci": {},
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "git": "git version 2.56.1",
+  "cpu": {
+    "unavailable": "Command '['lscpu']' returned non-zero exit status 1."
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "python-flint": "0.9.0",
+    "daqp": "0.12.0",
+    "amaranth": null,
+    "amaranth-yosys": null,
+    "yowasp-yosys": null,
+    "yowasp-nextpnr-ecp5": null
+  }
+}

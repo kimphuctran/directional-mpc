@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "source_commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+  "status": "generator_derived_expectations_only",
+  "classification": "additional_structural_contract_not_all_asserted_upstream",
+  "tables": {
+    "interval_box": {
+      "rows": 30,
+      "key": [
+        "kind",
+        "bits",
+        "seed"
+      ],
+      "domains": {
+        "kind": [
+          "road",
+          "air",
+          "pair"
+        ],
+        "bits": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "seed": [
+          660151,
+          882097
+        ]
+      },
+      "per_row": {
+        "references": 9600
+      },
+      "count_domain": {
+        "early": "integer between 0 and references"
+      }
+    },
+    "reference_check": {
+      "rows": 30,
+      "key": [
+        "kind",
+        "bits",
+        "seed"
+      ],
+      "domains": {
+        "kind": [
+          "road",
+          "air",
+          "pair"
+        ],
+        "bits": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "seed": [
+          660151,
+          882097
+        ]
+      },
+      "per_row": {
+        "n": 9600
+      },
+      "count_domain": {
+        "pass0": "integer between 0 and n",
+        "robust": "integer between 0 and n"
+      }
+    },
+    "boxes": {
+      "expected_rows_if_all_subsets_nonempty": 156,
+      "key": [
+        "kind",
+        "bits",
+        "tag",
+        "seed",
+        "method"
+      ],
+      "domains": {
+        "kind": [
+          "road",
+          "air",
+          "pair"
+        ],
+        "method": [
+          "clip",
+          "ridge",
+          "real",
+          "hinge"
+        ]
+      },
+      "loop_grid": {
+        "bits": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "seed": [
+          660151,
+          882097
+        ],
+        "all": 9600
+      },
+      "cloud_grid": {
+        "tag": [
+          "cloud1.15",
+          "cloud1.5",
+          "cloud2.0"
+        ],
+        "bits": [
+          4
+        ],
+        "seed": [
+          763381
+        ],
+        "all": 4000
+      },
+      "note": "The generator skips a comparison if no constrained queries exist. This population is an intended-study structural expectation, not an unconditional loop cardinality."
+    },
+    "explanations": {
+      "row_count": null,
+      "decision_groups": 2860,
+      "decision_key": [
+        "kind",
+        "index"
+      ],
+      "row_key": [
+        "kind",
+        "index",
+        "rival"
+      ],
+      "domains": {
+        "kind": [
+          "road",
+          "air",
+          "pair"
+        ],
+        "step": [
+          2,
+          4,
+          8,
+          12
+        ]
+      },
+      "index_min": 0,
+      "index_max": 9599,
+      "identities": [
+        "episode == index // 120",
+        "sample == index % 120",
+        "one step per decision",
+        "accepted iff minimum > 0"
+      ],
+      "nullable_fields": [],
+      "note": "The number of rival rows depends on kind and candidate location."
+    },
+    "rate": {
+      "rows": 1152,
+      "key": [
+        "group",
+        "kind",
+        "h",
+        "memory",
+        "step",
+        "method"
+      ],
+      "domains": {
+        "group": [
+          "legacy",
+          "fresh"
+        ],
+        "kind": [
+          "road",
+          "air"
+        ],
+        "h": [
+          0.25,
+          0.5,
+          0.25196850393700787,
+          0.5039370078740157
+        ],
+        "memory": [
+          0,
+          6
+        ],
+        "step": [
+          10,
+          20,
+          40
+        ],
+        "method": [
+          "original",
+          "gap",
+          "radial_cd",
+          "iso_drop",
+          "iso_cd",
+          "jac_cd",
+          "full_shared",
+          "full_drop",
+          "full_cd",
+          "matched_gap",
+          "optim_gap",
+          "optim_dir"
+        ]
+      },
+      "per_row": {
+        "n": 3000
+      },
+      "primary_slice_rows": 96
+    },
+    "native": {
+      "rows": 87920,
+      "key": [
+        "kind",
+        "N",
+        "index",
+        "fold",
+        "mode"
+      ],
+      "domains": {
+        "fold": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mode": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "groups": [
+        [
+          "road",
+          16
+        ],
+        [
+          "air",
+          16
+        ],
+        [
+          "pair",
+          16
+        ],
+        [
+          "air",
+          32
+        ],
+        [
+          "air",
+          64
+        ],
+        [
+          "air",
+          128
+        ]
+      ],
+      "n16_query_count_total": 2860,
+      "long_query_count_per_horizon": 512,
+      "note": "N16 counts per kind should be joined to constrained holdout explanation groups; index is local to each kind,N group."
+    },
+    "repeat": {
+      "same_structure_as": "native"
+    },
+    "blocks": {
+      "rows": 98304,
+      "key": [
+        "N",
+        "seed",
+        "index",
+        "fold",
+        "mode"
+      ],
+      "domains": {
+        "N": [
+          32,
+          64,
+          128
+        ],
+        "seed": [
+          342751,
+          680123
+        ],
+        "index_min": 0,
+        "index_max": 1023,
+        "fold": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mode": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "step": [
+          0,
+          1
+        ],
+        "normal": [
+          0,
+          1
+        ],
+        "gap": [
+          0,
+          1
+        ],
+        "equal": [
+          0,
+          1
+        ]
+      },
+      "selected_query_rows": 6144
+    },
+    "blocks_repeat": {
+      "same_structure_as": "blocks"
+    },
+    "matched": {
+      "rows": 122880,
+      "key": [
+        "N",
+        "seed",
+        "index",
+        "fold",
+        "mode"
+      ],
+      "domains": {
+        "N": [
+          32,
+          64,
+          128
+        ],
+        "seed": [
+          342751,
+          680123
+        ],
+        "index_min": 0,
+        "index_max": 1023,
+        "fold": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mode": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "note": "step records successful iterations, not a binary flag; count step>0."
+    },
+    "block_check": {
+      "rows": 6144,
+      "key": [
+        "N",
+        "seed",
+        "index"
+      ],
+      "domains": {
+        "N": [
+          32,
+          64,
+          128
+        ],
+        "seed": [
+          342751,
+          680123
+        ],
+        "index_min": 0,
+        "index_max": 1023
+      },
+      "nullable_fields": [
+        "lift"
+      ],
+      "lift_finite_positive_count": 5118,
+      "lift_nan_count": 1026,
+      "join": "blocks filtered to mode2/fold0 on N,seed,index; lift is finite positive iff step>0"
+    },
+    "long_check": {
+      "rows": 1536,
+      "key": [
+        "N",
+        "id"
+      ],
+      "domains": {
+        "N": [
+          32,
+          64,
+          128
+        ],
+        "id_min": 0,
+        "id_max": 511
+      }
+    },
+    "governor": {
+      "rows": 7424,
+      "key": [
+        "split",
+        "seed",
+        "id",
+        "tag",
+        "budget"
+      ],
+      "test": {
+        "rows": 5120,
+        "seed": [
+          951113,
+          911301
+        ],
+        "tag": [
+          "original",
+          "mixed",
+          "yaw",
+          "gov",
+          "both"
+        ],
+        "episodes_per_group": 512,
+        "budget": "selected on design episodes, common across test groups"
+      },
+      "design": {
+        "rows": 2304,
+        "seed_and_population": [
+          [
+            58103,
+            256
+          ],
+          [
+            119319,
+            512
+          ]
+        ],
+        "tag": [
+          "gov"
+        ],
+        "budget": [
+          2.0,
+          1.8,
+          1.6
+        ]
+      }
+    },
+    "followup": {
+      "rows": 8192,
+      "key": [
+        "seed",
+        "id",
+        "tag",
+        "budget"
+      ],
+      "seed": [
+        744259,
+        901627,
+        895571,
+        130253
+      ],
+      "episodes_per_group": 512,
+      "configurations": [
+        [
+          "original",
+          2.0
+        ],
+        [
+          "gov",
+          2.0
+        ],
+        [
+          "gov",
+          1.8
+        ],
+        [
+          "gov",
+          1.6
+        ]
+      ]
+    },
+    "roadset": {
+      "rows": 92160,
+      "key": [
+        "bits",
+        "period",
+        "precision",
+        "step",
+        "episode"
+      ],
+      "bits_period_configurations": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "precision": [
+        20,
+        24
+      ],
+      "step_min": 0,
+      "step_max": 119,
+      "episode_min": 0,
+      "episode_max": 95
+    },
+    "tyres": {
+      "rows": 1920,
+      "key": [
+        "level",
+        "seed",
+        "tag",
+        "id"
+      ],
+      "seed": [
+        915301,
+        315781
+      ],
+      "id_min": 0,
+      "id_max": 191,
+      "configurations": [
+        [
+          "regular",
+          "ideal"
+        ],
+        [
+          "regular",
+          "circle"
+        ],
+        [
+          "low",
+          "ideal"
+        ],
+        [
+          "low",
+          "circle"
+        ],
+        [
+          "low",
+          "reduced"
+        ]
+      ],
+      "low_circle_rows": 384
+    },
+    "rtl": {
+      "scope": "hardware",
+      "rows": 687,
+      "key": [
+        "test"
+      ],
+      "test_min": 0,
+      "test_max": 686,
+      "known_reference_rows": 516,
+      "synthetic_rows": 171,
+      "nullable_fields": [
+        "reference"
+      ],
+      "note": "Known references are first 516 rows; synthetic query=-1 and null reference are intentional."
+    }
+  },
+  "general": [
+    "Reject missing files, duplicate keys and duplicate CSV headers.",
+    "Require nonempty datasets and explicit expected labels.",
+    "Reject both name.csv and name.csv.gz for the same table.",
+    "Reject non-finite numeric values except the documented nullable columns.",
+    "Counts and flags must have valid integer or boolean domains.",
+    "Use field names to bind comparisons, never aggregate list order alone."
+  ]
+}

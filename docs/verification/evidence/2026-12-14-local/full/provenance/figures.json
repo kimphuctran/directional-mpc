@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "observed_files": {
+    "bisector.pdf": "b9a78fbba617d883b04c49386b1f389d9ac357ed79bf9c3fcec36b4e4028b0e3",
+    "blocking.pdf": "fb47f62d2e11a5e57f9bb2b1e031ad87f08737847dc3cd42fe4cd30b384319b4",
+    "learning.pdf": "9785077692aaa9774eed29931e2c5e61a5b1094a4d9b655d2142d181751cfa20",
+    "paths.pdf": "473b77dec81add069fc1e6c84cc5eef8f96a2c01bd48af991b4066516282fb68",
+    "rate.pdf": "7613cabb9e822a52c217f4697c552e71e8b07783899e0a9ea94dee992be4e699",
+    "time.pdf": "83ddb688b4877c47a70b9cb60858b9bcc917f98da0307dfdbc1af3671b653e9e"
+  },
+  "validation": "Exact expected filenames, PDF signature and nonzero size; no visual-quality assertion"
+}

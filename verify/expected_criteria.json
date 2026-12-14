@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "title": "Directional-MPC source-derived expected criteria",
+  "source": {
+    "repository": "https://github.com/kimphuctran/directional-mpc",
+    "commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+    "committed_at_utc": "2026-12-12T20:47:42Z",
+    "file": "src/check.py",
+    "sha256": "475278b3005f005d759d5997deed68534bbb96e03e20247fabe69cc55865e438"
+  },
+  "status": "expectations_only_not_execution_results",
+  "hardware_activation_upstream": "Either results/rtl.csv or results/ecp5.json exists. Both are then needed. Neither means skipped.",
+  "timing_acceptance_thresholds": null,
+  "runtime_requirements": {
+    "python_optimisation": 0,
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "fresh_result_directory": true,
+    "one_process_per_source_copy": true
+  },
+  "criteria": [
+    {
+      "id": "frozen-model-integrity",
+      "source_file": "src/check.py",
+      "source_lines": [
+        9,
+        10
+      ],
+      "input": [
+        "freeze.json",
+        "{kind}_fit.npz"
+      ],
+      "operation": "For every listed model, recompute SHA-256 and compare with its manifest entry.",
+      "expected": "equal_to_manifest",
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "note": "Generated within the same run; not a published external hash baseline. Independent structure check requires keys exactly road, air, pair."
+    },
+    {
+      "id": "interval-box-references",
+      "source_file": "src/check.py",
+      "source_lines": [
+        11,
+        12
+      ],
+      "input": "interval_box",
+      "operation": "sum(references)",
+      "expected": 288000,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "interval-box-early",
+      "source_file": "src/check.py",
+      "source_lines": [
+        11,
+        12
+      ],
+      "input": "interval_box",
+      "operation": "sum(early)",
+      "expected": 26585,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "boxes-total-consistency",
+      "source_file": "src/check.py",
+      "source_lines": [
+        13,
+        14
+      ],
+      "input": [
+        "boxes",
+        "interval_box"
+      ],
+      "operation": "sum(boxes.passed) == sum(interval_box.early)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "method == 'hinge' and tag == 'loop'"
+    },
+    {
+      "id": "boxes-primary-kind-counts",
+      "source_file": "src/check.py",
+      "source_lines": [
+        15
+      ],
+      "input": "boxes",
+      "operation": "groupby(kind).passed.sum()",
+      "expected": {
+        "road": 3597,
+        "air": 14541,
+        "pair": 3689
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "method == 'hinge' and tag == 'loop' and bits < 8"
+    },
+    {
+      "id": "reference-total",
+      "source_file": "src/check.py",
+      "source_lines": [
+        16
+      ],
+      "input": "reference_check",
+      "operation": "sum(pass0)",
+      "expected": 288000,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "explanation-groups",
+      "source_file": "src/check.py",
+      "source_lines": [
+        17
+      ],
+      "input": "explanations",
+      "operation": "distinct_count(kind,index)",
+      "expected": 2860,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "explanation-decomposition",
+      "source_file": "src/check.py",
+      "source_lines": [
+        18
+      ],
+      "input": "explanations",
+      "operation": "allclose(separation + shift - half_radius - guard, margin)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "atol": 1e-10,
+      "rtol": 1e-05,
+      "equal_nan": false
+    },
+    {
+      "id": "explanation-minimum",
+      "source_file": "src/check.py",
+      "source_lines": [
+        19
+      ],
+      "input": "explanations",
+      "operation": "allclose(groupby(kind,index).margin.transform(min), minimum)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "atol": 1e-10,
+      "rtol": 1e-05,
+      "equal_nan": false
+    },
+    {
+      "id": "rate-no-errors",
+      "source_file": "src/check.py",
+      "source_lines": [
+        20,
+        21
+      ],
+      "input": "rate",
+      "operation": "not any(errors)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "group == 'fresh' and memory == 6 and step == 40"
+    },
+    {
+      "id": "rate-method-counts",
+      "source_file": "src/check.py",
+      "source_lines": [
+        22,
+        23
+      ],
+      "input": "rate",
+      "operation": "groupby(method).passed.sum() for selected methods",
+      "expected": {
+        "full_shared": 8980,
+        "full_drop": 20372,
+        "full_cd": 20574,
+        "optim_gap": 7852
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "group == 'fresh' and memory == 6 and step == 40"
+    },
+    {
+      "id": "rate-full-cd-nonkkt",
+      "source_file": "src/check.py",
+      "source_lines": [
+        24
+      ],
+      "input": "rate",
+      "operation": "sum(nonkkt)",
+      "expected": 20141,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "group == 'fresh' and memory == 6 and step == 40 and method == 'full_cd'"
+    },
+    {
+      "id": "rate-full-cd-plan-far",
+      "source_file": "src/check.py",
+      "source_lines": [
+        24
+      ],
+      "input": "rate",
+      "operation": "sum(plan_far)",
+      "expected": 16270,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "group == 'fresh' and memory == 6 and step == 40 and method == 'full_cd'"
+    },
+    {
+      "id": "exact-tie-reference",
+      "source_file": "src/check.py",
+      "source_lines": [
+        25
+      ],
+      "input": "exact_tie.json",
+      "operation": "ref",
+      "expected": 64,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "note": "The generating src/tie.py performs exact rational KKT and first-action checks; the table checker only reads ref."
+    },
+    {
+      "id": "native-command-agreement",
+      "source_file": "src/check.py",
+      "source_lines": [
+        26,
+        27
+      ],
+      "input": [
+        "native",
+        "repeat",
+        "matched"
+      ],
+      "operation": "For each table, all(code == reference) and all(code != -999)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "long-reference-verification",
+      "source_file": "src/check.py",
+      "source_lines": [
+        28
+      ],
+      "input": "long_check",
+      "operation": "sum(verified)",
+      "expected": 1536,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "block-unique-query-population",
+      "source_file": "src/check.py",
+      "source_lines": [
+        30,
+        31
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "len(filtered_table)",
+      "expected": 6144,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-unchecked-mismatch-count",
+      "source_file": "src/check.py",
+      "source_lines": [
+        31
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "sum(raw != reference)",
+      "expected": 5,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-no-accepted-mismatches",
+      "source_file": "src/check.py",
+      "source_lines": [
+        31
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "not any((raw != reference) and (step > 0))",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-protected-mode-agreement",
+      "source_file": "src/check.py",
+      "source_lines": [
+        32
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "all(code == reference)",
+      "expected": true,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode != 1"
+    },
+    {
+      "id": "block-acceptance-by-horizon",
+      "source_file": "src/check.py",
+      "source_lines": [
+        33
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "groupby(N).step.sum()",
+      "expected": {
+        "32": 1521,
+        "64": 1737,
+        "128": 1860
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0",
+      "note": "Upstream compares sorted values only; independent checking must bind explicit N labels."
+    },
+    {
+      "id": "block-active-acceptance-by-horizon",
+      "source_file": "src/check.py",
+      "source_lines": [
+        34
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "groupby(N).step.sum()",
+      "expected": {
+        "32": 1000,
+        "64": 1171,
+        "128": 1281
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0 and stateactive > 0"
+    },
+    {
+      "id": "block-normal-by-horizon",
+      "source_file": "src/check.py",
+      "source_lines": [
+        35
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "groupby(N).normal.sum()",
+      "expected": {
+        "32": 237,
+        "64": 983,
+        "128": 1220
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-gap-by-horizon",
+      "source_file": "src/check.py",
+      "source_lines": [
+        36
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "groupby(N).gap.sum()",
+      "expected": {
+        "32": 54,
+        "64": 815,
+        "128": 1128
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-far-plan-count",
+      "source_file": "src/check.py",
+      "source_lines": [
+        37
+      ],
+      "input": [
+        "blocks",
+        "blocks_repeat"
+      ],
+      "operation": "sum((step > 0) and (plan_diff > 1e-4))",
+      "expected": 5110,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0"
+    },
+    {
+      "id": "block-reference-positive",
+      "source_file": "src/check.py",
+      "source_lines": [
+        40,
+        41
+      ],
+      "input": "block_check",
+      "operation": "sum(reference > 0)",
+      "expected": 6144,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "block-lift-positive",
+      "source_file": "src/check.py",
+      "source_lines": [
+        40,
+        41
+      ],
+      "input": "block_check",
+      "operation": "sum(lift > 0)",
+      "expected": 5118,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "note": "NaN lift marks an abstention and is intentional. Join with block acceptance records to validate location."
+    },
+    {
+      "id": "matched-active-acceptance",
+      "source_file": "src/check.py",
+      "source_lines": [
+        42,
+        43
+      ],
+      "input": "matched",
+      "operation": "groupby(N).sum(step > 0)",
+      "expected": {
+        "32": 35,
+        "64": 32,
+        "128": 30
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "mode == 2 and fold == 0 and stateactive > 0"
+    },
+    {
+      "id": "governor-test-departures",
+      "source_file": "src/check.py",
+      "source_lines": [
+        44,
+        45
+      ],
+      "input": "governor",
+      "operation": "groupby(tag).exc.sum()",
+      "expected": {
+        "original": 52,
+        "mixed": 52,
+        "yaw": 70,
+        "gov": 1,
+        "both": 1
+      },
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "split == 'test'"
+    },
+    {
+      "id": "followup-departures",
+      "source_file": "src/check.py",
+      "source_lines": [
+        46
+      ],
+      "input": "followup",
+      "operation": "groupby(tag,budget).exc.sum()",
+      "expected": [
+        {
+          "tag": "gov",
+          "budget": 1.6,
+          "exc": 0
+        },
+        {
+          "tag": "gov",
+          "budget": 1.8,
+          "exc": 0
+        },
+        {
+          "tag": "gov",
+          "budget": 2.0,
+          "exc": 1
+        },
+        {
+          "tag": "original",
+          "budget": 2.0,
+          "exc": 105
+        }
+      ],
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "note": "Upstream compares [0,0,1,105] in sorted group order; independent checking binds keys."
+    },
+    {
+      "id": "roadset-error-bound",
+      "source_file": "src/check.py",
+      "source_lines": [
+        47
+      ],
+      "input": "roadset",
+      "operation": "max(abs(error)) < bound",
+      "expected": 0.125,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "strict": true
+    },
+    {
+      "id": "roadset-proxy-bound",
+      "source_file": "src/check.py",
+      "source_lines": [
+        47
+      ],
+      "input": "roadset",
+      "operation": "max(abs(proxy)) < bound",
+      "expected": 1.403,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "strict": true
+    },
+    {
+      "id": "low-friction-circle-departures",
+      "source_file": "src/check.py",
+      "source_lines": [
+        48
+      ],
+      "input": "tyres",
+      "operation": "sum(depart)",
+      "expected": 3,
+      "scope": "numerical",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "filter": "level == 'low' and tag == 'circle'"
+    },
+    {
+      "id": "hardware-test-count",
+      "source_file": "src/check.py",
+      "source_lines": [
+        49,
+        50
+      ],
+      "input": "rtl",
+      "operation": "len(table)",
+      "expected": 687,
+      "scope": "hardware",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "hardware-known-case-acceptances",
+      "source_file": "src/check.py",
+      "source_lines": [
+        50
+      ],
+      "input": "rtl",
+      "operation": "sum(first 516 rows accepted)",
+      "expected": 275,
+      "scope": "hardware",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "hardware-cycle-count",
+      "source_file": "src/check.py",
+      "source_lines": [
+        50
+      ],
+      "input": "rtl",
+      "operation": "all(clocks == expected)",
+      "expected": 290,
+      "scope": "hardware",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "hardware-no-known-mismatch",
+      "source_file": "src/check.py",
+      "source_lines": [
+        51
+      ],
+      "input": "rtl",
+      "operation": "not any(reference.notna() and candidate != reference and accepted == 1)",
+      "expected": true,
+      "scope": "hardware",
+      "evidence_class": "source_expected",
+      "observed": null
+    },
+    {
+      "id": "hardware-achieved-frequency",
+      "source_file": "src/check.py",
+      "source_lines": [
+        52
+      ],
+      "input": "ecp5.json",
+      "operation": "first(fmax.values()).achieved > bound",
+      "expected": 10,
+      "scope": "hardware",
+      "evidence_class": "source_expected",
+      "observed": null,
+      "unit": "MHz",
+      "strict": true
+    }
+  ],
+  "smoke": {
+    "source_file": "tests/box_test.c",
+    "scope": "analytic_cases_only",
+    "case_count": 7,
+    "expected_stdout": "Box audit passed all seven cases.",
+    "expected_exit_code": 0,
+    "cases": [
+      {
+        "name": "positive command",
+        "linear": -0.75,
+        "witness": 0.625,
+        "code": 1,
+        "verifier_return": 0
+      },
+      {
+        "name": "negative command",
+        "linear": 0.75,
+        "witness": -0.625,
+        "code": -1,
+        "verifier_return": 0
+      },
+      {
+        "name": "saturation",
+        "linear": -2,
+        "witness": 1,
+        "code": 1,
+        "verifier_return": 0
+      },
+      {
+        "name": "wrong code",
+        "linear": -0.75,
+        "witness": 0.625,
+        "code": 0,
+        "verifier_return": 1
+      },
+      {
+        "name": "tie",
+        "linear": -0.5,
+        "witness": 0.5,
+        "code": 1,
+        "verifier_return": 1
+      },
+      {
+        "name": "infeasible witness",
+        "linear": 0,
+        "witness": 1.25,
+        "code": 1,
+        "verifier_return": -3
+      },
+      {
+        "name": "invalid code",
+        "linear": 0,
+        "witness": 0,
+        "code": 2,
+        "verifier_return": -2
+      }
+    ]
+  }
+}

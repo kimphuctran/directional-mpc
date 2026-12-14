@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "mode": "quick",
+  "started_at_utc": "2026-12-14T07:13:36.479811+00:00",
+  "completed_at_utc": "2026-12-14T07:13:54.120508+00:00",
+  "execution_status": "pass",
+  "source_expected_commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+  "source_observed": {
+    "commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+    "tree": "f6e03e12ca4ae03d4acb91677c08a17039a4b42c",
+    "tracked_files": 73,
+    "archive_sha256": "009533d572a58fbc428f034fb5d0a96816e6b075e3d01adccd76da4d69ed2e0d",
+    "checkout_clean": true,
+    "fresh_snapshot": true,
+    "method": "git archive of exact commit; untracked checkout outputs excluded"
+  },
+  "scope": {
+    "smoke": "pass",
+    "numerical": "not_run",
+    "hardware": "not_run"
+  },
+  "stages": {
+    "source": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:13:36.486654+00:00",
+      "completed_at_utc": "2026-12-14T07:13:37.786451+00:00"
+    },
+    "environment": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:13:37.787002+00:00",
+      "completed_at_utc": "2026-12-14T07:13:43.121867+00:00"
+    },
+    "smoke": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:13:43.122480+00:00",
+      "command": [
+        "bash",
+        "reproduce.sh",
+        "smoke"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/quick-final/source",
+      "log": "logs/smoke.log",
+      "completed_at_utc": "2026-12-14T07:13:53.979640+00:00",
+      "duration_seconds": 10.842168
+    },
+    "study": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "audit": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "figures": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "hardware": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "original_check": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "hardware_check": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "independent_check": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "source_unchanged": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:13:53.999412+00:00",
+      "completed_at_utc": "2026-12-14T07:13:54.107778+00:00"
+    }
+  },
+  "failures": [],
+  "time_limit_seconds": 300,
+  "notes": [
+    "Expected counts are in the checker contract, not execution evidence.",
+    "SHA-256 is artifact integrity, not a proof of numerical correctness."
+  ],
+  "duration_seconds": 17.640693
+}

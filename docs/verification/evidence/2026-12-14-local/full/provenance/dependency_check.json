@@ -1,0 +1,26 @@
+{
+  "numpy": {
+    "expected": "2.3.5",
+    "observed": "2.3.5"
+  },
+  "scipy": {
+    "expected": "1.17.0",
+    "observed": "1.17.0"
+  },
+  "pandas": {
+    "expected": "2.2.3",
+    "observed": "2.2.3"
+  },
+  "matplotlib": {
+    "expected": "3.10.8",
+    "observed": "3.10.8"
+  },
+  "python-flint": {
+    "expected": "0.9.0",
+    "observed": "0.9.0"
+  },
+  "daqp": {
+    "expected": "0.12.0",
+    "observed": "0.12.0"
+  }
+}

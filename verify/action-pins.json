@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-14",
+  "sources": [
+    {
+      "action": "actions/checkout",
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/actions/checkout/git/refs/tags/v7.0.1"
+    },
+    {
+      "action": "actions/setup-python",
+      "version": "v7.1.0",
+      "sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/actions/setup-python/git/refs/tags/v7.1.0"
+    },
+    {
+      "action": "actions/upload-artifact",
+      "version": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "type": "commit",
+      "url": "https://api.github.com/repos/actions/upload-artifact/git/refs/tags/v7.0.2"
+    }
+  ],
+  "github_workflow_executed": false
+}

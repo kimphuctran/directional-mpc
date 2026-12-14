@@ -84,3 +84,11 @@ The script generates `rtl/box_gate.v` from `rtl/engine.py` and writes `results/r
 ## Solver
 
 The C sources in `native/daqp/` come from DAQP 0.12.0 and retain the [upstream MIT licence](native/daqp/LICENSE). The source distribution has SHA-256 `96a1e45a42d04c0984c891761f4fae2c5c6e606469379a42066c6f77f79d488f`. The Python and C implementations use the same primal and dual tolerances and iteration cap.
+
+## Independent reproducibility checks
+
+The [verification workflow](.github/workflows/directional-mpc-verification.yml) adds quick checks on pushes and pull requests, with manual `full` and `full-hardware` scopes. It checks out the harness from the event revision and the experiment from the fixed paper commit `54c729d5955649dbc0014e24250f5b7a1696f9b4`. Changes to this branch do not silently change that scientific snapshot.
+
+The runner verifies all 73 source-file hashes, executes experiments in a fresh snapshot, runs the original and separate table checkers, and preserves status, logs, artifacts and SHA-256 manifests. The [usage guide](docs/verification/README.md), [Vietnamese guide](docs/verification/HUONG_DAN_VI.md) and [criteria audit](docs/verification/CRITERIA_AUDIT.md) explain the scopes and expected results.
+
+The dated [local execution record](docs/verification/evidence/2026-12-14-local/README.md) reports a completed numerical study, 99 independent checks passed, and 39 verifier tests passed. Hardware was not run in that local record. Read the [Actions runs](https://github.com/kimphuctran/directional-mpc/actions/workflows/directional-mpc-verification.yml) separately for CI status; a quick pass does not establish a full numerical or hardware reproduction.

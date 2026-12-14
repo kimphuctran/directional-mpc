@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "mode": "full",
+  "started_at_utc": "2026-12-14T07:05:59.925097+00:00",
+  "completed_at_utc": "2026-12-14T08:09:29.796566+00:00",
+  "execution_status": "pass",
+  "source_expected_commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+  "source_observed": {
+    "commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+    "tree": "f6e03e12ca4ae03d4acb91677c08a17039a4b42c",
+    "tracked_files": 73,
+    "archive_sha256": "009533d572a58fbc428f034fb5d0a96816e6b075e3d01adccd76da4d69ed2e0d",
+    "checkout_clean": true,
+    "fresh_snapshot": true,
+    "method": "git archive of exact commit; untracked checkout outputs excluded"
+  },
+  "scope": {
+    "smoke": "pass",
+    "numerical": "pass",
+    "hardware": "not_run"
+  },
+  "stages": {
+    "source": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:05:59.925436+00:00",
+      "completed_at_utc": "2026-12-14T07:06:00.607706+00:00"
+    },
+    "environment": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:06:00.655175+00:00",
+      "completed_at_utc": "2026-12-14T07:06:07.664984+00:00"
+    },
+    "smoke": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:06:07.665548+00:00",
+      "command": [
+        "bash",
+        "reproduce.sh",
+        "smoke"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/full-local/source",
+      "log": "logs/smoke.log",
+      "completed_at_utc": "2026-12-14T07:06:17.017441+00:00",
+      "duration_seconds": 9.343078
+    },
+    "study": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T07:06:17.032623+00:00",
+      "command": [
+        "bash",
+        "reproduce.sh",
+        "study"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/full-local/source",
+      "log": "logs/study.log",
+      "completed_at_utc": "2026-12-14T08:06:00.474068+00:00",
+      "duration_seconds": 3583.437744
+    },
+    "audit": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T08:06:00.524881+00:00",
+      "command": [
+        "bash",
+        "reproduce.sh",
+        "audit"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/full-local/source",
+      "log": "logs/audit.log",
+      "completed_at_utc": "2026-12-14T08:09:19.776972+00:00",
+      "duration_seconds": 199.244991
+    },
+    "figures": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T08:09:19.778277+00:00",
+      "completed_at_utc": "2026-12-14T08:09:19.800831+00:00"
+    },
+    "hardware": {
+      "status": "not_run",
+      "returncode": null
+    },
+    "original_check": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T08:09:19.801244+00:00",
+      "command": [
+        "bash",
+        "reproduce.sh",
+        "check"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/full-local/source",
+      "log": "logs/original_check.log",
+      "completed_at_utc": "2026-12-14T08:09:24.482900+00:00",
+      "duration_seconds": 4.678914
+    },
+    "independent_check": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T08:09:24.485216+00:00",
+      "command": [
+        "/workspace/scratch/4acdba037b1b/.verify-venv/bin/python",
+        "/workspace/scratch/4acdba037b1b/runs/full-local/provenance/checker-executed.py",
+        "--results",
+        "/workspace/scratch/4acdba037b1b/runs/full-local/source/results",
+        "--output",
+        "/workspace/scratch/4acdba037b1b/runs/full-local/independent-check.json",
+        "--hardware",
+        "excluded"
+      ],
+      "working_directory": "/workspace/scratch/4acdba037b1b/runs/full-local/source",
+      "log": "logs/independent_check.log",
+      "completed_at_utc": "2026-12-14T08:09:29.758529+00:00",
+      "duration_seconds": 5.26989
+    },
+    "source_unchanged": {
+      "status": "pass",
+      "returncode": 0,
+      "started_at_utc": "2026-12-14T08:09:29.761617+00:00",
+      "completed_at_utc": "2026-12-14T08:09:29.795558+00:00"
+    }
+  },
+  "failures": [],
+  "time_limit_seconds": 18000,
+  "notes": [
+    "Expected counts are in the checker contract, not execution evidence.",
+    "SHA-256 is artifact integrity, not a proof of numerical correctness."
+  ],
+  "duration_seconds": 3809.871451
+}

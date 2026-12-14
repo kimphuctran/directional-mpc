@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "validation_status": "pass",
+  "workflow_sha256": "dfd54e7ea3539434359f471cd8eaf7a06bc10b48eb8f9304ad82b99882aaf899",
+  "yaml_parsed": true,
+  "shell_blocks_syntax_checked": 14,
+  "immutable_action_uses_verified": 8,
+  "job_names": [
+    "quick",
+    "full"
+  ],
+  "github_workflow_executed": false,
+  "scope": "Local static syntax and structure checks only; not GitHub service execution"
+}

@@ -10,3 +10,10 @@ __pycache__/
 /rtl/box_gate.v
 /rtl/box.json
 /rtl/box.config
+
+# Independent verifier outputs and local tool environments
+/runs/
+/dist/
+/.tools/
+/ci-logs/
+/evidence/

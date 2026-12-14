@@ -1,0 +1,14 @@
+blocks median microseconds by horizon and method
+mode         0        1        2         3
+N                                         
+32      27.292   17.070   23.063    47.888
+64     191.932   69.480   82.376   226.618
+128   2438.034  287.061  361.147  1309.043
+blocks_repeat median microseconds by horizon and method
+mode         0        1        2         3
+N                                         
+32      24.396   15.552   20.452    43.417
+64     166.196   63.094   76.697   203.286
+128   2500.995  299.248  375.501  1521.321
+Hardware checks skipped. Run bash reproduce.sh hardware to include them.
+Numerical count and agreement checks passed.

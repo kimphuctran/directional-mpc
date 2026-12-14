@@ -1,0 +1,2747 @@
+{
+  "schema_version": 1,
+  "source_commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+  "generated_utc": "2026-12-14T08:09:29.348825+00:00",
+  "overall_status": "pass",
+  "scope": {
+    "numerical": "pass",
+    "hardware": "not_run"
+  },
+  "interpretation": "Observed values were read from result files. This report does not establish that the files were generated during this run; use run.json, logs and SHA256SUMS for execution provenance. Expected values are assertions from the pinned source or generator-derived integrity rules. Frozen-model hashes test internal consistency, not equality with independently published model hashes.",
+  "checks": [
+    {
+      "id": "freeze.keys",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": [
+        "air",
+        "pair",
+        "road"
+      ],
+      "observed": [
+        "air",
+        "pair",
+        "road"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "freeze.air.sha256",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "matches_freeze_json": true
+      },
+      "observed": {
+        "declared_sha256": "3c9f5706c62a8bebc62aee7f36bdc870c3b9d8136869aec8db2763cd495ffad2",
+        "observed_sha256": "3c9f5706c62a8bebc62aee7f36bdc870c3b9d8136869aec8db2763cd495ffad2",
+        "matches": true
+      },
+      "detail": "Self-consistency of generated model bytes and freeze.json; no published hash oracle is claimed."
+    },
+    {
+      "id": "freeze.pair.sha256",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "matches_freeze_json": true
+      },
+      "observed": {
+        "declared_sha256": "36a3c4f0ff902bcfc62b4fc6c0fea82a47840c12332c291e2bafc33c2bbe1d62",
+        "observed_sha256": "36a3c4f0ff902bcfc62b4fc6c0fea82a47840c12332c291e2bafc33c2bbe1d62",
+        "matches": true
+      },
+      "detail": "Self-consistency of generated model bytes and freeze.json; no published hash oracle is claimed."
+    },
+    {
+      "id": "freeze.road.sha256",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "matches_freeze_json": true
+      },
+      "observed": {
+        "declared_sha256": "9fe08e5816b28939a82a41b89abe6f3ff689925528d955c57c8e3bc65e7b10ad",
+        "observed_sha256": "9fe08e5816b28939a82a41b89abe6f3ff689925528d955c57c8e3bc65e7b10ad",
+        "matches": true
+      },
+      "detail": "Self-consistency of generated model bytes and freeze.json; no published hash oracle is claimed."
+    },
+    {
+      "id": "interval_box.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "bits",
+          "seed",
+          "references",
+          "early"
+        ],
+        "finite_numeric": [
+          "bits",
+          "seed",
+          "references",
+          "early"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "interval_box.csv",
+        "rows": 30,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "interval_box.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "seed": [
+            660151,
+            882097
+          ]
+        },
+        "range_violations": {},
+        "rows": 30
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "seed": [
+            660151,
+            882097
+          ]
+        },
+        "range_violations": {},
+        "rows": 30
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "interval_box.reference_total",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 288000,
+      "observed": 288000,
+      "detail": ""
+    },
+    {
+      "id": "interval_box.early_total",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 26585,
+      "observed": 26585,
+      "detail": ""
+    },
+    {
+      "id": "interval_box.references_per_case",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": [
+        9600
+      ],
+      "observed": [
+        9600
+      ],
+      "detail": ""
+    },
+    {
+      "id": "interval_box.count_domains",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": 0,
+      "observed": 0,
+      "detail": "Every row must satisfy 0 <= early <= references, with references >= 0."
+    },
+    {
+      "id": "boxes.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "bits",
+          "tag",
+          "seed",
+          "method",
+          "all",
+          "constrained",
+          "passed"
+        ],
+        "finite_numeric": [
+          "bits",
+          "seed",
+          "all",
+          "constrained",
+          "passed"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "boxes.csv",
+        "rows": 156,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "boxes.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "tag": [
+            "cloud1.15",
+            "cloud1.5",
+            "cloud2.0",
+            "loop"
+          ],
+          "seed": [
+            660151,
+            763381,
+            882097
+          ],
+          "method": [
+            "clip",
+            "hinge",
+            "real",
+            "ridge"
+          ]
+        },
+        "range_violations": {},
+        "rows": 156
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "tag": [
+            "cloud1.15",
+            "cloud1.5",
+            "cloud2.0",
+            "loop"
+          ],
+          "seed": [
+            660151,
+            763381,
+            882097
+          ],
+          "method": [
+            "clip",
+            "hinge",
+            "real",
+            "ridge"
+          ]
+        },
+        "range_violations": {},
+        "rows": 156
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "boxes.early_agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "difference": 0
+      },
+      "observed": {
+        "difference": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "boxes.low_bit_acceptances",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "air": 14541,
+        "pair": 3689,
+        "road": 3597
+      },
+      "observed": {
+        "air": 14541,
+        "pair": 3689,
+        "road": 3597
+      },
+      "detail": ""
+    },
+    {
+      "id": "boxes.generator_grid",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "loop": 120,
+        "cloud": 36,
+        "invalid_rows": 0
+      },
+      "observed": {
+        "loop": 120,
+        "cloud": 36,
+        "invalid_rows": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "reference_check.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "bits",
+          "seed",
+          "n",
+          "pass0"
+        ],
+        "finite_numeric": [
+          "bits",
+          "seed",
+          "n",
+          "pass0"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "reference_check.csv",
+        "rows": 30,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "reference_check.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "seed": [
+            660151,
+            882097
+          ]
+        },
+        "range_violations": {},
+        "rows": 30
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ],
+          "bits": [
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "seed": [
+            660151,
+            882097
+          ]
+        },
+        "range_violations": {},
+        "rows": 30
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "reference_check.pass_total",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 288000,
+      "observed": 288000,
+      "detail": ""
+    },
+    {
+      "id": "reference_check.samples_per_case",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": [
+        9600
+      ],
+      "observed": [
+        9600
+      ],
+      "detail": ""
+    },
+    {
+      "id": "reference_check.count_domains",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": 0,
+      "observed": 0,
+      "detail": "Every row must satisfy 0 <= pass0 <= n, with n >= 0."
+    },
+    {
+      "id": "explanations.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "index",
+          "episode",
+          "sample",
+          "step",
+          "code",
+          "rival",
+          "reference",
+          "separation",
+          "shift",
+          "half_radius",
+          "guard",
+          "margin",
+          "minimum",
+          "accepted"
+        ],
+        "finite_numeric": [
+          "index",
+          "episode",
+          "sample",
+          "step",
+          "separation",
+          "shift",
+          "half_radius",
+          "guard",
+          "margin",
+          "minimum",
+          "accepted"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "explanations.csv.gz",
+        "rows": 4991,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "explanations.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "sample": 0,
+          "episode": 0
+        }
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "sample": 0,
+          "episode": 0
+        }
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "explanations.decision_count",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 2860,
+      "observed": 2860,
+      "detail": ""
+    },
+    {
+      "id": "explanations.margin_identity",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "allclose": true,
+        "rtol": 1e-05,
+        "atol": 1e-10
+      },
+      "observed": {
+        "allclose": true,
+        "rtol": 1e-05,
+        "atol": 1e-10,
+        "rows": 4991,
+        "outside_tolerance": 0,
+        "max_absolute_difference": 7.188694084447889e-15
+      },
+      "detail": "Original np.allclose semantics: atol=1e-10 PLUS default rtol=1e-5, equal_nan=False."
+    },
+    {
+      "id": "explanations.minimum_identity",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "allclose": true,
+        "rtol": 1e-05,
+        "atol": 1e-10
+      },
+      "observed": {
+        "allclose": true,
+        "rtol": 1e-05,
+        "atol": 1e-10,
+        "rows": 4991,
+        "outside_tolerance": 0,
+        "max_absolute_difference": 5.329070518200751e-15
+      },
+      "detail": "Group minima use (kind,index); relative tolerance is retained exactly."
+    },
+    {
+      "id": "explanations.index_metadata",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "invalid_index_metadata": 0,
+        "invalid_steps": 0,
+        "multiple_steps_per_decision": 0
+      },
+      "observed": {
+        "invalid_index_metadata": 0,
+        "invalid_steps": 0,
+        "multiple_steps_per_decision": 0
+      },
+      "detail": ""
+    },
+    {
+      "id": "rate.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "group",
+          "kind",
+          "h",
+          "memory",
+          "step",
+          "method",
+          "n",
+          "passed",
+          "nonkkt",
+          "plan_far",
+          "errors"
+        ],
+        "finite_numeric": [
+          "h",
+          "memory",
+          "step",
+          "n",
+          "passed",
+          "nonkkt",
+          "plan_far",
+          "errors"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "rate.csv",
+        "rows": 1152,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "rate.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "group": [
+            "fresh",
+            "legacy"
+          ],
+          "kind": [
+            "air",
+            "road"
+          ],
+          "memory": [
+            0,
+            6
+          ],
+          "step": [
+            10,
+            20,
+            40
+          ],
+          "method": [
+            "full_cd",
+            "full_drop",
+            "full_shared",
+            "gap",
+            "iso_cd",
+            "iso_drop",
+            "jac_cd",
+            "matched_gap",
+            "optim_dir",
+            "optim_gap",
+            "original",
+            "radial_cd"
+          ]
+        },
+        "range_violations": {},
+        "rows": 1152
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "group": [
+            "fresh",
+            "legacy"
+          ],
+          "kind": [
+            "air",
+            "road"
+          ],
+          "memory": [
+            0,
+            6
+          ],
+          "step": [
+            10,
+            20,
+            40
+          ],
+          "method": [
+            "full_cd",
+            "full_drop",
+            "full_shared",
+            "gap",
+            "iso_cd",
+            "iso_drop",
+            "jac_cd",
+            "matched_gap",
+            "optim_dir",
+            "optim_gap",
+            "original",
+            "radial_cd"
+          ]
+        },
+        "range_violations": {},
+        "rows": 1152
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "rate.selected_errors",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "rate.selected_acceptances",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "full_shared": 8980,
+        "full_drop": 20372,
+        "full_cd": 20574,
+        "optim_gap": 7852
+      },
+      "observed": {
+        "full_shared": 8980,
+        "full_drop": 20372,
+        "full_cd": 20574,
+        "optim_gap": 7852
+      },
+      "detail": ""
+    },
+    {
+      "id": "rate.full_cd_nonkkt",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 20141,
+      "observed": 20141,
+      "detail": ""
+    },
+    {
+      "id": "rate.full_cd_plan_far",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 16270,
+      "observed": 16270,
+      "detail": ""
+    },
+    {
+      "id": "rate.count_domains",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": 0,
+      "observed": 0,
+      "detail": "0 <= passed <= n. nonkkt, plan_far and errors count subsets of accepted cases in slew.score(), so each is between 0 and passed."
+    },
+    {
+      "id": "rate.generator_grid",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "samples_per_row": [
+          3000
+        ],
+        "h_values": [
+          0.25,
+          0.251968503937,
+          0.5,
+          0.503937007874
+        ],
+        "rows_in_selected_slice": 96
+      },
+      "observed": {
+        "samples_per_row": [
+          3000
+        ],
+        "h_values": [
+          0.25,
+          0.251968503937,
+          0.5,
+          0.503937007874
+        ],
+        "rows_in_selected_slice": 96
+      },
+      "detail": "h labels are rounded to 12 decimal places only for CSV coverage comparison; no scientific tolerance is changed."
+    },
+    {
+      "id": "exact_tie.reference",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 64,
+      "observed": 64,
+      "detail": ""
+    },
+    {
+      "id": "native.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "N",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "finite_numeric": [
+          "N",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "native.csv.gz",
+        "rows": 87920,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "native.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 87920
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 87920
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "native.agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "native.invalid_codes",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "native.query_coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "datasets": [
+          [
+            "air",
+            16
+          ],
+          [
+            "air",
+            32
+          ],
+          [
+            "air",
+            64
+          ],
+          [
+            "air",
+            128
+          ],
+          [
+            "pair",
+            16
+          ],
+          [
+            "road",
+            16
+          ]
+        ],
+        "invalid_repetition_groups": 0,
+        "holdout_queries": 2860,
+        "long_queries": {
+          "32": 512,
+          "64": 512,
+          "128": 512
+        }
+      },
+      "observed": {
+        "datasets": [
+          [
+            "air",
+            16
+          ],
+          [
+            "air",
+            32
+          ],
+          [
+            "air",
+            64
+          ],
+          [
+            "air",
+            128
+          ],
+          [
+            "pair",
+            16
+          ],
+          [
+            "road",
+            16
+          ]
+        ],
+        "invalid_repetition_groups": 0,
+        "holdout_queries": 2860,
+        "long_queries": {
+          "32": 512,
+          "64": 512,
+          "128": 512
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "repeat.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "kind",
+          "N",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "finite_numeric": [
+          "N",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "repeat.csv.gz",
+        "rows": 87920,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "repeat.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 87920
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kind": [
+            "air",
+            "pair",
+            "road"
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 87920
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "repeat.agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "repeat.invalid_codes",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "repeat.query_coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "datasets": [
+          [
+            "air",
+            16
+          ],
+          [
+            "air",
+            32
+          ],
+          [
+            "air",
+            64
+          ],
+          [
+            "air",
+            128
+          ],
+          [
+            "pair",
+            16
+          ],
+          [
+            "road",
+            16
+          ]
+        ],
+        "invalid_repetition_groups": 0,
+        "holdout_queries": 2860,
+        "long_queries": {
+          "32": 512,
+          "64": 512,
+          "128": 512
+        }
+      },
+      "observed": {
+        "datasets": [
+          [
+            "air",
+            16
+          ],
+          [
+            "air",
+            32
+          ],
+          [
+            "air",
+            64
+          ],
+          [
+            "air",
+            128
+          ],
+          [
+            "pair",
+            16
+          ],
+          [
+            "road",
+            16
+          ]
+        ],
+        "invalid_repetition_groups": 0,
+        "holdout_queries": 2860,
+        "long_queries": {
+          "32": 512,
+          "64": 512,
+          "128": 512
+        }
+      },
+      "detail": ""
+    },
+    {
+      "id": "matched.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "N",
+          "seed",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "finite_numeric": [
+          "seed",
+          "N",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "matched.csv.gz",
+        "rows": 122880,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "matched.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "seed": [
+            342751,
+            680123
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 122880
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "seed": [
+            342751,
+            680123
+          ]
+        },
+        "range_violations": {
+          "ns": 0,
+          "index": 0,
+          "query": 0
+        },
+        "rows": 122880
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "matched.agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "matched.invalid_codes",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "long_check.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "N",
+          "id",
+          "code",
+          "rad",
+          "margin",
+          "verified"
+        ],
+        "finite_numeric": [
+          "N",
+          "id",
+          "code",
+          "rad",
+          "margin",
+          "verified"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "long_check.csv",
+        "rows": 1536,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "long_check.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 1536
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 1536
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "long_check.verified_total",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 1536,
+      "observed": 1536,
+      "detail": ""
+    },
+    {
+      "id": "blocks.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "N",
+          "seed",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference",
+          "raw",
+          "normal",
+          "gap",
+          "plan_diff"
+        ],
+        "finite_numeric": [
+          "N",
+          "seed",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference",
+          "raw",
+          "normal",
+          "gap",
+          "plan_diff"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "blocks.csv.gz",
+        "rows": 98304,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "blocks.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "query": 0,
+          "ns": 0
+        },
+        "rows": 98304
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "query": 0,
+          "ns": 0
+        },
+        "rows": 98304
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "blocks.primary_count",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 6144,
+      "observed": 6144,
+      "detail": ""
+    },
+    {
+      "id": "blocks.unchecked_mismatches",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 5,
+      "observed": 5,
+      "detail": ""
+    },
+    {
+      "id": "blocks.wrong_accepted",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "blocks.checked_agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "blocks.acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 1521,
+        "64": 1737,
+        "128": 1860
+      },
+      "observed": {
+        "32": 1521,
+        "64": 1737,
+        "128": 1860
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks.active_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 1000,
+        "64": 1171,
+        "128": 1281
+      },
+      "observed": {
+        "32": 1000,
+        "64": 1171,
+        "128": 1281
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks.normal_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 237,
+        "64": 983,
+        "128": 1220
+      },
+      "observed": {
+        "32": 237,
+        "64": 983,
+        "128": 1220
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks.gap_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 54,
+        "64": 815,
+        "128": 1128
+      },
+      "observed": {
+        "32": 54,
+        "64": 815,
+        "128": 1128
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks.different_accepted_plans",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 5110,
+      "observed": 5110,
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "N",
+          "seed",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference",
+          "raw",
+          "normal",
+          "gap",
+          "plan_diff"
+        ],
+        "finite_numeric": [
+          "N",
+          "seed",
+          "index",
+          "fold",
+          "mode",
+          "query",
+          "ns",
+          "step",
+          "stateactive",
+          "code",
+          "reference",
+          "raw",
+          "normal",
+          "gap",
+          "plan_diff"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "blocks_repeat.csv.gz",
+        "rows": 98304,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "blocks_repeat.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "query": 0,
+          "ns": 0
+        },
+        "rows": 98304
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ],
+          "fold": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mode": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "range_violations": {
+          "index": 0,
+          "query": 0,
+          "ns": 0
+        },
+        "rows": 98304
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "blocks_repeat.primary_count",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 6144,
+      "observed": 6144,
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.unchecked_mismatches",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 5,
+      "observed": 5,
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.wrong_accepted",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.checked_agreement",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 1521,
+        "64": 1737,
+        "128": 1860
+      },
+      "observed": {
+        "32": 1521,
+        "64": 1737,
+        "128": 1860
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.active_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 1000,
+        "64": 1171,
+        "128": 1281
+      },
+      "observed": {
+        "32": 1000,
+        "64": 1171,
+        "128": 1281
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.normal_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 237,
+        "64": 983,
+        "128": 1220
+      },
+      "observed": {
+        "32": 237,
+        "64": 983,
+        "128": 1220
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.gap_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 54,
+        "64": 815,
+        "128": 1128
+      },
+      "observed": {
+        "32": 54,
+        "64": 815,
+        "128": 1128
+      },
+      "detail": ""
+    },
+    {
+      "id": "blocks_repeat.different_accepted_plans",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 5110,
+      "observed": 5110,
+      "detail": ""
+    },
+    {
+      "id": "block_check.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "N",
+          "seed",
+          "index",
+          "reference",
+          "lift"
+        ],
+        "finite_numeric": [
+          "N",
+          "seed",
+          "index",
+          "reference",
+          "lift"
+        ],
+        "nullable": [
+          "lift"
+        ]
+      },
+      "observed": {
+        "file": "block_check.csv",
+        "rows": 6144,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "block_check.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ]
+        },
+        "range_violations": {
+          "index": 0
+        },
+        "rows": 6144
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "N": [
+            32,
+            64,
+            128
+          ],
+          "seed": [
+            342751,
+            680123
+          ]
+        },
+        "range_violations": {
+          "index": 0
+        },
+        "rows": 6144
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "block_check.positive_references",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 6144,
+      "observed": 6144,
+      "detail": ""
+    },
+    {
+      "id": "block_check.positive_lifts",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 5118,
+      "observed": 5118,
+      "detail": ""
+    },
+    {
+      "id": "block_check.abstention_alignment",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": 0,
+      "observed": 0,
+      "detail": "Blank lift margins must correspond exactly to unaccepted mode-2, fold-0 queries."
+    },
+    {
+      "id": "matched.active_acceptances_by_horizon",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "32": 35,
+        "64": 32,
+        "128": 30
+      },
+      "observed": {
+        "32": 35,
+        "64": 32,
+        "128": 30
+      },
+      "detail": ""
+    },
+    {
+      "id": "matched.query_alignment",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": 0,
+      "observed": 0,
+      "detail": ""
+    },
+    {
+      "id": "governor.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "split",
+          "seed",
+          "id",
+          "tag",
+          "budget",
+          "exc"
+        ],
+        "finite_numeric": [
+          "seed",
+          "id",
+          "budget",
+          "exc"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "governor.csv",
+        "rows": 7424,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "governor.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "split": [
+            "design",
+            "test"
+          ],
+          "tag": [
+            "both",
+            "gov",
+            "mixed",
+            "original",
+            "yaw"
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 7424
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "split": [
+            "design",
+            "test"
+          ],
+          "tag": [
+            "both",
+            "gov",
+            "mixed",
+            "original",
+            "yaw"
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 7424
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "governor.test_excursions",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "original": 52,
+        "mixed": 52,
+        "yaw": 70,
+        "gov": 1,
+        "both": 1
+      },
+      "observed": {
+        "both": 1,
+        "gov": 1,
+        "mixed": 52,
+        "original": 52,
+        "yaw": 70
+      },
+      "detail": ""
+    },
+    {
+      "id": "governor.test_coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "rows": 5120,
+        "seeds": [
+          911301,
+          951113
+        ],
+        "episodes_per_seed_tag": [
+          512
+        ],
+        "budget_count": 1
+      },
+      "observed": {
+        "rows": 5120,
+        "seeds": [
+          911301,
+          951113
+        ],
+        "episodes_per_seed_tag": [
+          512
+        ],
+        "budget_count": 1
+      },
+      "detail": ""
+    },
+    {
+      "id": "followup.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "seed",
+          "id",
+          "tag",
+          "budget",
+          "exc"
+        ],
+        "finite_numeric": [
+          "seed",
+          "id",
+          "budget",
+          "exc"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "followup.csv",
+        "rows": 8192,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "followup.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "seed": [
+            130253,
+            744259,
+            895571,
+            901627
+          ],
+          "tag": [
+            "gov",
+            "original"
+          ],
+          "budget": [
+            1.6,
+            1.8,
+            2.0
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 8192
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "seed": [
+            130253,
+            744259,
+            895571,
+            901627
+          ],
+          "tag": [
+            "gov",
+            "original"
+          ],
+          "budget": [
+            1.6,
+            1.8,
+            2.0
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 8192
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "followup.excursions",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "gov|1.6": 0,
+        "gov|1.8": 0,
+        "gov|2": 1,
+        "original|2": 105
+      },
+      "observed": {
+        "gov|1.6": 0,
+        "gov|1.8": 0,
+        "gov|2": 1,
+        "original|2": 105
+      },
+      "detail": "Explicit labels preserve the original sorted group order and reject relabelled groups."
+    },
+    {
+      "id": "followup.group_coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "gov|1.6": 2048,
+        "gov|1.8": 2048,
+        "gov|2": 2048,
+        "original|2": 2048
+      },
+      "observed": {
+        "gov|1.6": 2048,
+        "gov|1.8": 2048,
+        "gov|2": 2048,
+        "original|2": 2048
+      },
+      "detail": ""
+    },
+    {
+      "id": "roadset.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "bits",
+          "period",
+          "precision",
+          "step",
+          "episode",
+          "error",
+          "proxy"
+        ],
+        "finite_numeric": [
+          "bits",
+          "period",
+          "precision",
+          "step",
+          "episode",
+          "error",
+          "proxy"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "roadset.csv.gz",
+        "rows": 92160,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "roadset.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "bits": [
+            4,
+            5,
+            8
+          ],
+          "period": [
+            0,
+            11
+          ],
+          "precision": [
+            20,
+            24
+          ]
+        },
+        "range_violations": {
+          "step": 0,
+          "episode": 0
+        },
+        "rows": 92160
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "bits": [
+            4,
+            5,
+            8
+          ],
+          "period": [
+            0,
+            11
+          ],
+          "precision": [
+            20,
+            24
+          ]
+        },
+        "range_violations": {
+          "step": 0,
+          "episode": 0
+        },
+        "rows": 92160
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "roadset.max_abs_error",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "strictly_less_than": 0.125
+      },
+      "observed": 0.124992046562142,
+      "detail": ""
+    },
+    {
+      "id": "roadset.max_abs_proxy",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": {
+        "strictly_less_than": 1.403
+      },
+      "observed": 1.4024924024195895,
+      "detail": ""
+    },
+    {
+      "id": "roadset.configurations",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "observed": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "detail": ""
+    },
+    {
+      "id": "tyres.schema",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "nonempty": true,
+        "required_columns": [
+          "level",
+          "seed",
+          "tag",
+          "id",
+          "depart"
+        ],
+        "finite_numeric": [
+          "seed",
+          "id",
+          "depart"
+        ],
+        "nullable": []
+      },
+      "observed": {
+        "file": "tyres.csv",
+        "rows": 1920,
+        "required_columns_present": true,
+        "required_values_valid": true
+      },
+      "detail": "Only block lift margins and hardware references may contain intentional blanks."
+    },
+    {
+      "id": "tyres.coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "duplicate_keys": 0,
+        "labels": {
+          "level": [
+            "low",
+            "regular"
+          ],
+          "seed": [
+            315781,
+            915301
+          ],
+          "tag": [
+            "circle",
+            "ideal",
+            "reduced"
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 1920
+      },
+      "observed": {
+        "duplicate_keys": 0,
+        "labels": {
+          "level": [
+            "low",
+            "regular"
+          ],
+          "seed": [
+            315781,
+            915301
+          ],
+          "tag": [
+            "circle",
+            "ideal",
+            "reduced"
+          ]
+        },
+        "range_violations": {
+          "id": 0
+        },
+        "rows": 1920
+      },
+      "detail": "Row counts, labels and unique keys are derived from the frozen source generators."
+    },
+    {
+      "id": "tyres.low_circle_departures",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "upstream",
+      "expected": 3,
+      "observed": 3,
+      "detail": ""
+    },
+    {
+      "id": "tyres.group_coverage",
+      "status": "pass",
+      "scope": "numerical",
+      "origin": "additional_integrity",
+      "expected": {
+        "low|circle": 384,
+        "low|ideal": 384,
+        "low|reduced": 384,
+        "regular|circle": 384,
+        "regular|ideal": 384
+      },
+      "observed": {
+        "low|circle": 384,
+        "low|ideal": 384,
+        "low|reduced": 384,
+        "regular|circle": 384,
+        "regular|ideal": 384
+      },
+      "detail": ""
+    },
+    {
+      "id": "hardware.excluded_reports_absent",
+      "status": "pass",
+      "scope": "hardware",
+      "origin": "additional_integrity",
+      "expected": {
+        "rtl": false,
+        "ecp5": false
+      },
+      "observed": {
+        "rtl": false,
+        "ecp5": false
+      },
+      "detail": "Excluded hardware must not inherit stale reports."
+    }
+  ],
+  "timing_observations": {
+    "blocks": {
+      "status": "observed",
+      "unit": "microseconds",
+      "aggregation": "median ns / 1000 by N and mode, using all four folds; no pass threshold",
+      "medians": [
+        {
+          "N": 32,
+          "mode": 0,
+          "median_us": 27.2915
+        },
+        {
+          "N": 32,
+          "mode": 1,
+          "median_us": 17.0695
+        },
+        {
+          "N": 32,
+          "mode": 2,
+          "median_us": 23.063
+        },
+        {
+          "N": 32,
+          "mode": 3,
+          "median_us": 47.888
+        },
+        {
+          "N": 64,
+          "mode": 0,
+          "median_us": 191.932
+        },
+        {
+          "N": 64,
+          "mode": 1,
+          "median_us": 69.4795
+        },
+        {
+          "N": 64,
+          "mode": 2,
+          "median_us": 82.376
+        },
+        {
+          "N": 64,
+          "mode": 3,
+          "median_us": 226.618
+        },
+        {
+          "N": 128,
+          "mode": 0,
+          "median_us": 2438.0345
+        },
+        {
+          "N": 128,
+          "mode": 1,
+          "median_us": 287.061
+        },
+        {
+          "N": 128,
+          "mode": 2,
+          "median_us": 361.147
+        },
+        {
+          "N": 128,
+          "mode": 3,
+          "median_us": 1309.043
+        }
+      ]
+    },
+    "blocks_repeat": {
+      "status": "observed",
+      "unit": "microseconds",
+      "aggregation": "median ns / 1000 by N and mode, using all four folds; no pass threshold",
+      "medians": [
+        {
+          "N": 32,
+          "mode": 0,
+          "median_us": 24.396
+        },
+        {
+          "N": 32,
+          "mode": 1,
+          "median_us": 15.552
+        },
+        {
+          "N": 32,
+          "mode": 2,
+          "median_us": 20.452
+        },
+        {
+          "N": 32,
+          "mode": 3,
+          "median_us": 43.417
+        },
+        {
+          "N": 64,
+          "mode": 0,
+          "median_us": 166.196
+        },
+        {
+          "N": 64,
+          "mode": 1,
+          "median_us": 63.094
+        },
+        {
+          "N": 64,
+          "mode": 2,
+          "median_us": 76.697
+        },
+        {
+          "N": 64,
+          "mode": 3,
+          "median_us": 203.286
+        },
+        {
+          "N": 128,
+          "mode": 0,
+          "median_us": 2500.995
+        },
+        {
+          "N": 128,
+          "mode": 1,
+          "median_us": 299.2485
+        },
+        {
+          "N": 128,
+          "mode": 2,
+          "median_us": 375.501
+        },
+        {
+          "N": 128,
+          "mode": 3,
+          "median_us": 1521.321
+        }
+      ]
+    }
+  },
+  "counts": {
+    "pass": 99,
+    "fail": 0
+  }
+}

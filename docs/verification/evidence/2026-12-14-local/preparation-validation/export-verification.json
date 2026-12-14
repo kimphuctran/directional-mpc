@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "archives": [
+    {
+      "file": "evidence/full/directional-mpc-full-local.tar.gz",
+      "files_verified": 78,
+      "sha256": "f7a9c1ab459187ee96ec78e5ebd264e7f7a60035e84072b94a2dfcaceaf7e5b8",
+      "omitted_upstream_files": 73,
+      "original_run_status": "pass"
+    },
+    {
+      "file": "evidence/quick/directional-mpc-quick-local.tar.gz",
+      "files_verified": 13,
+      "sha256": "718eabd8dbf62faaac2e2627cf7a730fb22fee641b02938a100948e395a2062b",
+      "omitted_upstream_files": 73,
+      "original_run_status": "pass"
+    }
+  ]
+}

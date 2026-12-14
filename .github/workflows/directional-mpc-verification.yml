@@ -1,0 +1,378 @@
+# Verify the fixed paper snapshot using the harness at the event revision.
+# The two checkouts remain separate even when hosted in the same repository.
+name: Directional-MPC independent verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verification scope (full-hardware adds RTL tools)
+        required: true
+        default: quick
+        type: choice
+        options:
+          - quick
+          - full
+          - full-hardware
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_REPOSITORY: kimphuctran/directional-mpc
+  SOURCE_COMMIT: 54c729d5955649dbc0014e24250f5b7a1696f9b4
+  MPLBACKEND: Agg
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+  PYTHONHASHSEED: "0"
+  PYTHONOPTIMIZE: "0"
+  PYTHONNOUSERSITE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+  TZ: UTC
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quick:
+    name: Quick verifier checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Initialise evidence before checkout or execution
+        run: |
+          mkdir -p ci-logs
+          python3 - <<'PY'
+          import datetime, json, os, platform
+          from pathlib import Path
+          keys = ["GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID",
+                  "GITHUB_RUN_ATTEMPT", "GITHUB_EVENT_NAME", "GITHUB_REF",
+                  "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion"]
+          data = {"schema_version": 1, "mode": "quick", "status": "not_run",
+                  "initialised_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "requested_source_repository": os.environ["SOURCE_REPOSITORY"],
+                  "requested_source_commit": os.environ["SOURCE_COMMIT"],
+                  "bootstrap_python": platform.python_version(),
+                  "ci": {key: os.environ.get(key) for key in keys}}
+          Path("ci-logs/bootstrap.json").write_text(json.dumps(data, indent=2) + "\n")
+          PY
+
+      - name: Checkout the verification kit
+        id: checkout_kit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: kit
+          persist-credentials: false
+
+      - name: Checkout the immutable experiment source
+        id: checkout_source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kimphuctran/directional-mpc
+          ref: 54c729d5955649dbc0014e24250f5b7a1696f9b4
+          path: upstream
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify the source identity before running source code
+        id: source_identity
+        run: |
+          set -euo pipefail
+          {
+            actual_commit="$(git -C upstream rev-parse HEAD)"
+            printf 'requested_commit=%s\nactual_commit=%s\n' "$SOURCE_COMMIT" "$actual_commit"
+            test "$actual_commit" = "$SOURCE_COMMIT"
+            git -C upstream diff --exit-code HEAD --
+            git -C upstream show --no-patch --format=fuller HEAD
+          } 2>&1 | tee ci-logs/source-identity.log
+
+      - name: Setup Python for the independent quick harness
+        id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+          architecture: x64
+          check-latest: false
+
+      - name: Test the independent harness without numerical dependencies
+        id: harness_tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s kit/verify/tests -p test_harness.py -v \
+            2>&1 | tee ci-logs/harness-tests.log
+
+      - name: Run smoke tests and independent quick checks
+        id: verification
+        run: |
+          set -euo pipefail
+          python3 kit/verify/run.py \
+            --source upstream \
+            --out runs/quick \
+            --mode quick \
+            --timeout-seconds 300 \
+            2>&1 | tee ci-logs/verification-console.log
+
+      - name: Finalise evidence and checksums, including failed runs
+        id: archive
+        if: always()
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          python3 - <<'PY'
+          import datetime, hashlib, json, os
+          from pathlib import Path
+          root = Path("ci-logs")
+          data = {"schema_version": 1, "scope": "quick",
+                  "collected_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "steps": json.loads(os.environ["STEP_OUTCOMES_JSON"]),
+                  "note": "A skipped or missing experiment step is not a successful reproduction."}
+          (root / "workflow-steps.json").write_text(json.dumps(data, indent=2) + "\n")
+          rows = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "SHA256SUMS":
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  rows.append(f"{digest}  {path.relative_to(root).as_posix()}\n")
+          (root / "SHA256SUMS").write_text("".join(rows))
+          PY
+          if [[ ! -f kit/verify/archive_run.py ]]; then
+            echo 'Verification-kit checkout unavailable; preserving checksummed bootstrap logs.' >&2
+            exit 1
+          fi
+          python3 kit/verify/archive_run.py \
+            --run-dir runs/quick \
+            --output-dir dist/quick \
+            --label quick \
+            --extra-dir ci-logs
+
+      - name: Upload quick evidence
+        id: upload
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: directional-mpc-quick-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/quick/
+            ci-logs/
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: false
+
+      - name: Record the artifact transport digest
+        if: always()
+        env:
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          VERIFICATION_OUTCOME: ${{ steps.verification.outcome }}
+        run: |
+          {
+            printf '## Quick verification evidence\n\n'
+            printf 'Experiment source: `%s`\n\n' "$SOURCE_COMMIT"
+            printf 'Verifier step outcome: `%s`\n\n' "${VERIFICATION_OUTCOME:-not_run}"
+            printf 'This scope does not reproduce the full numerical study.\n\n'
+            printf 'GitHub artifact SHA-256: `%s`\n\n' "${ARTIFACT_DIGEST:-unavailable}"
+            if [[ -n "$ARTIFACT_URL" ]]; then
+              printf '[Download evidence](%s)\n\n' "$ARTIFACT_URL"
+            fi
+            printf 'File checksums and the archive checksum are separate from this transport digest.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  full:
+    name: Full numerical study (optional RTL)
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'quick'
+    needs: quick
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      VERIFY_MODE: ${{ inputs.mode }}
+    steps:
+      - name: Initialise evidence before checkout or installation
+        run: |
+          mkdir -p ci-logs
+          python3 - <<'PY'
+          import datetime, json, os, platform
+          from pathlib import Path
+          keys = ["GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID",
+                  "GITHUB_RUN_ATTEMPT", "GITHUB_EVENT_NAME", "GITHUB_REF",
+                  "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion"]
+          data = {"schema_version": 1, "mode": os.environ["VERIFY_MODE"], "status": "not_run",
+                  "initialised_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "requested_source_repository": os.environ["SOURCE_REPOSITORY"],
+                  "requested_source_commit": os.environ["SOURCE_COMMIT"],
+                  "bootstrap_python": platform.python_version(),
+                  "ci": {key: os.environ.get(key) for key in keys}}
+          Path("ci-logs/bootstrap.json").write_text(json.dumps(data, indent=2) + "\n")
+          PY
+
+      - name: Checkout the verification kit
+        id: checkout_kit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: kit
+          persist-credentials: false
+
+      - name: Checkout the immutable experiment source
+        id: checkout_source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kimphuctran/directional-mpc
+          ref: 54c729d5955649dbc0014e24250f5b7a1696f9b4
+          path: upstream
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify the mode and source identity before installation
+        id: source_identity
+        run: |
+          set -euo pipefail
+          {
+            case "$VERIFY_MODE" in
+              full|full-hardware) ;;
+              *) echo 'Invalid full verification mode.' >&2; exit 2 ;;
+            esac
+            actual_commit="$(git -C upstream rev-parse HEAD)"
+            printf 'requested_commit=%s\nactual_commit=%s\n' "$SOURCE_COMMIT" "$actual_commit"
+            test "$actual_commit" = "$SOURCE_COMMIT"
+            git -C upstream diff --exit-code HEAD --
+            git -C upstream show --no-patch --format=fuller HEAD
+          } 2>&1 | tee ci-logs/source-identity.log
+
+      - name: Setup the declared study Python version
+        id: python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+          architecture: x64
+          check-latest: false
+
+      - name: Install GCC 14 and select it without changing system alternatives
+        id: compiler
+        run: |
+          set -euo pipefail
+          sudo apt-get update 2>&1 | tee ci-logs/apt-update.log
+          sudo apt-get install --no-install-recommends -y gcc-14 \
+            2>&1 | tee ci-logs/apt-install-gcc.log
+          mkdir -p .tools
+          ln -s "$(command -v gcc-14)" .tools/gcc
+          printf '%s\n' "$GITHUB_WORKSPACE/.tools" >> "$GITHUB_PATH"
+          gcc-14 --version | tee ci-logs/gcc-version.txt
+
+      - name: Install the numerical wheel lock in a fresh virtual environment
+        id: dependencies
+        run: |
+          set -euo pipefail
+          compiler_major="$(gcc -dumpversion)"
+          [[ "$compiler_major" =~ ^14(\.|$) ]]
+          python -m venv .venv
+          source .venv/bin/activate
+          printf '%s\n' "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          printf 'VIRTUAL_ENV=%s\n' "$GITHUB_WORKSPACE/.venv" >> "$GITHUB_ENV"
+          python --version 2>&1 | tee ci-logs/python-version.txt
+          python -m pip --version | tee ci-logs/pip-version.txt
+          python -m pip install \
+            --require-hashes --only-binary=:all: \
+            --requirement kit/verify/requirements-linux-py312.lock \
+            2>&1 | tee ci-logs/pip-install-numerical.log
+          if [[ "$VERIFY_MODE" == full-hardware ]]; then
+            python -m pip install \
+              --constraint kit/verify/constraints.txt \
+              --requirement upstream/rtl/requirements.txt \
+              2>&1 | tee ci-logs/pip-install-hardware.log
+          fi
+          python -m pip check 2>&1 | tee ci-logs/pip-check.log
+          python -m pip freeze --all | tee ci-logs/pip-freeze.txt
+
+      - name: Test the harness and independent numerical checker
+        id: harness_tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s kit/verify/tests -v \
+            2>&1 | tee ci-logs/harness-tests.log
+
+      - name: Run the study, audits, original checker and independent checker
+        id: verification
+        run: |
+          set -euo pipefail
+          python kit/verify/run.py \
+            --source upstream \
+            --out runs/full \
+            --mode "$VERIFY_MODE" \
+            --timeout-seconds 18000 \
+            2>&1 | tee ci-logs/verification-console.log
+
+      - name: Finalise evidence and checksums, including failed runs
+        id: archive
+        if: always()
+        env:
+          STEP_OUTCOMES_JSON: ${{ toJSON(steps) }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          python3 - <<'PY'
+          import datetime, hashlib, json, os
+          from pathlib import Path
+          root = Path("ci-logs")
+          data = {"schema_version": 1, "scope": os.environ["VERIFY_MODE"],
+                  "collected_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "steps": json.loads(os.environ["STEP_OUTCOMES_JSON"]),
+                  "note": "A skipped or missing experiment step is not a successful reproduction."}
+          (root / "workflow-steps.json").write_text(json.dumps(data, indent=2) + "\n")
+          rows = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "SHA256SUMS":
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  rows.append(f"{digest}  {path.relative_to(root).as_posix()}\n")
+          (root / "SHA256SUMS").write_text("".join(rows))
+          PY
+          if [[ ! -f kit/verify/archive_run.py ]]; then
+            echo 'Verification-kit checkout unavailable; preserving checksummed bootstrap logs.' >&2
+            exit 1
+          fi
+          python3 kit/verify/archive_run.py \
+            --run-dir runs/full \
+            --output-dir dist/full \
+            --label full \
+            --extra-dir ci-logs
+
+      - name: Upload full-study evidence
+        id: upload
+        if: always()
+        timeout-minutes: 15
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: directional-mpc-full-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/full/
+            ci-logs/
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: false
+
+      - name: Record the artifact transport digest
+        if: always()
+        env:
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          VERIFICATION_OUTCOME: ${{ steps.verification.outcome }}
+        run: |
+          {
+            printf '## Full-study verification evidence\n\n'
+            printf 'Requested scope: `%s`\n\n' "$VERIFY_MODE"
+            printf 'Experiment source: `%s`\n\n' "$SOURCE_COMMIT"
+            printf 'Verifier step outcome: `%s`\n\n' "${VERIFICATION_OUTCOME:-not_run}"
+            printf 'Read the run status and per-criterion observed values before making a reproduction claim.\n\n'
+            printf 'GitHub artifact SHA-256: `%s`\n\n' "${ARTIFACT_DIGEST:-unavailable}"
+            if [[ -n "$ARTIFACT_URL" ]]; then
+              printf '[Download evidence](%s)\n\n' "$ARTIFACT_URL"
+            fi
+            printf 'File checksums and the archive checksum are separate from this transport digest.\n'
+          } >> "$GITHUB_STEP_SUMMARY"

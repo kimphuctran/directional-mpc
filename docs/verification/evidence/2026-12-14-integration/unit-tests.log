@@ -1,0 +1,46 @@
+test_blank_lift_allowed_only_for_abstention (test_check_results.IndependentResultCheckTests.test_blank_lift_allowed_only_for_abstention) ... ok
+test_dual_csv_shadow_is_rejected (test_check_results.IndependentResultCheckTests.test_dual_csv_shadow_is_rejected) ... ok
+test_duplicate_headers_rejected_before_pandas_renames_them (test_check_results.IndependentResultCheckTests.test_duplicate_headers_rejected_before_pandas_renames_them) ... ok
+test_duplicated_rows_are_rejected (test_check_results.IndependentResultCheckTests.test_duplicated_rows_are_rejected) ... ok
+test_empty_csv_does_not_pass_all_comparison (test_check_results.IndependentResultCheckTests.test_empty_csv_does_not_pass_all_comparison) ... ok
+test_empty_freeze_dictionary_cannot_pass_vacuously (test_check_results.IndependentResultCheckTests.test_empty_freeze_dictionary_cannot_pass_vacuously) ... ok
+test_excluded_hardware_rejects_stale_reports (test_check_results.IndependentResultCheckTests.test_excluded_hardware_rejects_stale_reports) ... ok
+test_invalid_fallback_code_cannot_hide_behind_agreement (test_check_results.IndependentResultCheckTests.test_invalid_fallback_code_cannot_hide_behind_agreement) ... ok
+test_missing_hardware_reference_is_not_a_free_pass (test_check_results.IndependentResultCheckTests.test_missing_hardware_reference_is_not_a_free_pass) ... ok
+test_missing_required_margin_fails_closed (test_check_results.IndependentResultCheckTests.test_missing_required_margin_fails_closed) ... ok
+test_missing_results_fail_without_oracle_leakage (test_check_results.IndependentResultCheckTests.test_missing_results_fail_without_oracle_leakage) ... ok
+test_model_hash_mutation_is_detected (test_check_results.IndependentResultCheckTests.test_model_hash_mutation_is_detected) ... ok
+test_negative_interval_counts_cannot_cancel_aggregate (test_check_results.IndependentResultCheckTests.test_negative_interval_counts_cannot_cancel_aggregate) ... ok
+test_nonfinite_margin_fails_closed (test_check_results.IndependentResultCheckTests.test_nonfinite_margin_fails_closed) ... ok
+test_one_wrong_accepted_command_fails (test_check_results.IndependentResultCheckTests.test_one_wrong_accepted_command_fails) ... ok
+test_original_allclose_relative_tolerance_is_retained (test_check_results.IndependentResultCheckTests.test_original_allclose_relative_tolerance_is_retained) ... ok
+test_partial_optional_hardware_is_failure (test_check_results.IndependentResultCheckTests.test_partial_optional_hardware_is_failure) ... ok
+test_rate_subset_counts_are_bounded_by_accepted_population (test_check_results.IndependentResultCheckTests.test_rate_subset_counts_are_bounded_by_accepted_population) ... ok
+test_reference_pass_count_cannot_exceed_population (test_check_results.IndependentResultCheckTests.test_reference_pass_count_cannot_exceed_population) ... ok
+test_required_hardware_cannot_be_silently_skipped (test_check_results.IndependentResultCheckTests.test_required_hardware_cannot_be_silently_skipped) ... ok
+test_valid_synthetic_hardware_is_separate_from_numerical_status (test_check_results.IndependentResultCheckTests.test_valid_synthetic_hardware_is_separate_from_numerical_status) ... ok
+test_wrong_horizon_labels_cannot_pass_by_sorted_values (test_check_results.IndependentResultCheckTests.test_wrong_horizon_labels_cannot_pass_by_sorted_values) ... ok
+test_changed_observation_is_detected (test_harness.EvidenceIntegrityTests.test_changed_observation_is_detected) ... ok
+test_collector_cannot_write_into_sealed_run (test_harness.EvidenceIntegrityTests.test_collector_cannot_write_into_sealed_run) ... ok
+test_collector_does_not_reseal_tampered_evidence (test_harness.EvidenceIntegrityTests.test_collector_does_not_reseal_tampered_evidence) ... ok
+test_duplicate_manifest_entry_is_rejected (test_harness.EvidenceIntegrityTests.test_duplicate_manifest_entry_is_rejected) ... ok
+test_existing_evidence_is_never_overwritten (test_harness.EvidenceIntegrityTests.test_existing_evidence_is_never_overwritten) ... ok
+test_export_omits_tracked_inputs_but_preserves_evidence_and_licence (test_harness.EvidenceIntegrityTests.test_export_omits_tracked_inputs_but_preserves_evidence_and_licence)
+Synthetic packaging fixture; no scientific observations are invented. ... ok
+test_export_rejects_unsafe_source_lock_paths (test_harness.EvidenceIntegrityTests.test_export_rejects_unsafe_source_lock_paths) ... ok
+test_failed_setup_is_archived_as_not_run (test_harness.EvidenceIntegrityTests.test_failed_setup_is_archived_as_not_run) ... ok
+test_inventory_accepts_unchanged_files_and_spaces (test_harness.EvidenceIntegrityTests.test_inventory_accepts_unchanged_files_and_spaces) ... ok
+test_missing_file_is_detected (test_harness.EvidenceIntegrityTests.test_missing_file_is_detected) ... ok
+test_path_traversal_is_rejected (test_harness.EvidenceIntegrityTests.test_path_traversal_is_rejected) ... ok
+test_symlink_is_rejected (test_harness.EvidenceIntegrityTests.test_symlink_is_rejected) ... ok
+test_unlisted_file_is_detected (test_harness.EvidenceIntegrityTests.test_unlisted_file_is_detected) ... ok
+test_sigterm_stops_descendants_before_sealing_evidence (test_harness.InterruptedRunTests.test_sigterm_stops_descendants_before_sealing_evidence)
+Use a clearly synthetic Git fixture; no scientific source/results are substituted. ... ok
+test_hardware_only_failure_preserves_numerical_pass (test_harness.ScopeReportingTests.test_hardware_only_failure_preserves_numerical_pass) ... ok
+test_interrupted_hardware_retains_attempted_scope (test_harness.ScopeReportingTests.test_interrupted_hardware_retains_attempted_scope) ... ok
+test_interrupted_study_is_not_reported_as_unexecuted (test_harness.ScopeReportingTests.test_interrupted_study_is_not_reported_as_unexecuted) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 7.464s
+
+OK

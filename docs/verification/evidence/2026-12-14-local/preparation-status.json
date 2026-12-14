@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "prepared_at_europe_paris": "2026-12-14T09:12:28+01:00",
+  "source_commit": "54c729d5955649dbc0014e24250f5b7a1696f9b4",
+  "source_file_count": 73,
+  "quick_execution_status": "pass",
+  "full_execution_status": "pass",
+  "full_scope": {
+    "smoke": "pass",
+    "numerical": "pass",
+    "hardware": "not_run"
+  },
+  "unit_tests": {
+    "status": "pass",
+    "count": 39,
+    "seconds": 22.526,
+    "interpretation": "Synthetic fixtures and failure injection; separate from scientific experiments"
+  },
+  "workflow_static": {
+    "schema_version": 1,
+    "validation_status": "pass",
+    "workflow_sha256": "dfd54e7ea3539434359f471cd8eaf7a06bc10b48eb8f9304ad82b99882aaf899",
+    "yaml_parsed": true,
+    "shell_blocks_syntax_checked": 14,
+    "immutable_action_uses_verified": 8,
+    "job_names": [
+      "quick",
+      "full"
+    ],
+    "github_workflow_executed": false,
+    "scope": "Local static syntax and structure checks only; not GitHub service execution"
+  },
+  "github_actions_execution": {
+    "status": "not_run",
+    "run_id": null
+  },
+  "hardware_execution": {
+    "status": "not_run",
+    "observed": null
+  },
+  "dependency_hash_lock": {
+    "status": "resolver_and_hash_mode_dry_run_passed",
+    "clean_install_in_local_full_run": false
+  },
+  "independent_check_counts": {
+    "pass": 99,
+    "fail": 0
+  },
+  "remote_repository_modified": false,
+  "source_checkout_modified": false,
+  "timing_context": "Shared preparation environment; no controlled isolated CPU or portable speed claim."
+}
