@@ -4,6 +4,21 @@ This repository accompanies the study by Kim Phuc Tran. The controller solves a 
 
 The examples use synthetic steering, joint steering and yaw moment, and aircraft pitch data. The models are intended for offline experiments. The pitch subsystem omits other flight dynamics. The steering examples do not represent a complete vehicle.
 
+## Results dashboard
+
+[Open the offline dashboard](docs/results-dashboard.html) after cloning or downloading the repository. The report runs in a local browser without a server.
+
+![Running results dashboard](docs/images/interface.webp)
+
+The numerical audit dashboard reads the independent check record from 14 December 2026: 99 passes, zero failures, and 26,585 early interval-box certificates among 288,000 reference cases. The hardware stage was not executed in this record.
+
+```bash
+python -m pip install matplotlib
+python docs/plot_verified_results.py
+```
+
+[Audit figure](docs/images/numerical-audit.png) · [Independent check record](docs/verification/evidence/2026-12-14-local/full/independent-check.json)
+
 ## Quick check
 
 Run from the root of a working copy on Linux with Bash and GCC.
